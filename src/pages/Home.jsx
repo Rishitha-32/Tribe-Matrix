@@ -63,7 +63,7 @@ export default function Home() {
   else if (tile.includes("Know Your Rights") || tile.includes("మీ హక్కులను తెలుసుకోండి")) {
     navigate("/know-your-rights", { state: { language } });
   }
-  else if (tile.includes("Upload Docs") || tile.includes("ఫోల్డర్")) {
+  else if (tile.includes("Upload Docs") || tile.includes("డాక్యుమెంట్లు అప్‌లోడ్ చేయండి")) {
     navigate("/secure-folder", { state: { language } });
   }
   else if (tile.includes("Digital Locker") || tile.includes("లాకర్")) {

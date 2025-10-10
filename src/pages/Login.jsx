@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
+import API from '../api/api'
 
 export default function Login() {
   const navigate = useNavigate();
@@ -37,6 +38,17 @@ export default function Login() {
 
   const t = texts[language];
 
+  const handleLogin=async()=>{
+    try{
+      const res=await API.post("/auth/login",{phone,password});
+      alert(res.data.message);
+      navigate('/home',{state:{language}});
+    }catch(err){
+
+    alert(err.response?.data?.message|| "Login Failed");
+  }
+  }
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50">
       <div className="w-full max-w-md p-8 bg-white rounded-xl shadow-lg">
@@ -70,7 +82,7 @@ export default function Login() {
         </div>
 
         <button
-          onClick={() => navigate("/home", { state: { language } })}
+          onClick={handleLogin}
           className="w-full bg-yellow-200 text-gray-800 font-bold py-3 rounded-lg hover:opacity-90"
         >
           {t.signIn}
