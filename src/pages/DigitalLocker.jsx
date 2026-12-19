@@ -1,8 +1,19 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 export default function DigitalLocker() {
-  const [files, setFiles] = useState([]);
+  const [files, setFiles] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("tribal-matrix-locker"));
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    localStorage.setItem("tribal-matrix-locker", JSON.stringify(files));
+  }, [files]);
   const location = useLocation();
   const navigate = useNavigate();
   const language = location.state?.language || "English";
@@ -13,20 +24,33 @@ export default function DigitalLocker() {
       desc: "Securely upload and manage your legal documents.",
       upload: "Upload Document",
       back: "Back",
+      empty: "No files uploaded",
+      remove: "Remove",
     },
     Telugu: {
       title: "డిజిటల్ లాకర్",
       desc: "మీ చట్టపరమైన డాక్యుమెంట్లను సురక్షితంగా అప్‌లోడ్ చేయండి మరియు నిర్వహించండి.",
       upload: "డాక్యుమెంట్ అప్‌లోడ్ చేయండి",
       back: "వాపసు",
+      empty: "ఫైళ్లు అప్‌లోడ్ చేయబడలేదు",
+      remove: "తొలగించండి",
     },
   };
 
   const t = texts[language];
 
   const handleFileUpload = (e) => {
-    const uploaded = Array.from(e.target.files);
-    setFiles([...files, ...uploaded]);
+    const uploaded = Array.from(e.target.files).map((file) => ({
+      name: file.name,
+      size: file.size,
+      addedAt: new Date().toISOString(),
+    }));
+    setFiles((current) => [...current, ...uploaded]);
+    e.target.value = "";
+  };
+
+  const removeFile = (index) => {
+    setFiles((current) => current.filter((_, i) => i !== index));
   };
 
   return (
@@ -46,12 +70,21 @@ export default function DigitalLocker() {
 
       <div className="bg-white rounded-lg p-4 w-full max-w-md shadow-md">
         {files.length === 0 ? (
-          <p className="text-black-600 text-center">No files uploaded</p>
+          <p className="text-gray-600 text-center">{t.empty}</p>
         ) : (
           <ul>
             {files.map((file, idx) => (
-              <li key={idx} className="border-b py-1 text-black-700">
-                📄 {file.name}
+              <li
+                key={`${file.name}-${idx}`}
+                className="border-b py-2 text-gray-800 flex justify-between items-center gap-3"
+              >
+                <span className="break-all">📄 {file.name}</span>
+                <button
+                  onClick={() => removeFile(idx)}
+                  className="text-red-600 underline shrink-0"
+                >
+                  {t.remove}
+                </button>
               </li>
             ))}
           </ul>
@@ -60,7 +93,7 @@ export default function DigitalLocker() {
 
       <button
         onClick={() => navigate("/home", { state: { language } })}
-        className="text-white underline mt-4"
+        className="text-blue-700 underline mt-4"
       >
         {t.back}
       </button>

@@ -1,16 +1,48 @@
-# React + Vite
+# Tribal Matrix – Legal Support Web App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Tribal Matrix is a bilingual (English/Telugu) web application built to help tribal users access legal support easily. Many people do not know their legal rights or where to go for help, and language is also a barrier. This app brings basic legal services together in one simple place, in both English and Telugu.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Know Your Rights** – simple information about legal rights
+- **Digital Locker** – upload and view legal documents
+- **File Grievance** – submit a legal complaint and get a reference ID
+- **Track Grievance** – check the status of a submitted grievance using its reference ID
+- **Find Lawyer** – view lawyer details for legal help
+- **Login / Register** – user sign-in and registration pages
+- **Bilingual UI** – switch between English and Telugu
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React.js
+- Vite
+- Tailwind CSS
+- React Router
 
-## Expanding the ESLint configuration
+## How to Run
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+git clone https://github.com/Rishitha-32/Tribe-Matrix.git
+cd Tribe-Matrix
+npm install
+npm run dev
+```
+
+Then open the local link shown in the terminal (usually http://localhost:5173).
+
+## Current Status
+
+This is a front-end prototype. Grievances and digital locker file details are saved in the browser using localStorage, so they stay on the same device. A backend is planned for secure, permanent storage.
+
+## Future Improvements
+
+- Backend with Flask and MySQL for login, grievances and document storage
+- Grievance status updates from the admin side
+- Voice support in Telugu for users who cannot read
+- Live deployment
+
+## Author
+
+**Rallapalli Rishitha**
+- GitHub: https://github.com/Rishitha-32
+- LinkedIn: https://www.linkedin.com/in/rishitha-rallapalli
