@@ -2,6 +2,8 @@
 
 Tribal Matrix is a bilingual (English/Telugu) web application built to help tribal users access legal support easily. Many people do not know their legal rights or where to go for help, and language is also a barrier. This app brings basic legal services together in one simple place, in both English and Telugu.
 
+**Live demo:** https://tribal-matrix.vercel.app
+
 ## Features
 
 - **Know Your Rights** – simple information about legal rights
